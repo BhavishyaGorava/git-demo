@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple To-Do List</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      padding: 50px 20px;
+    }
+    .todo-container {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    #new-task {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      border: 2px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+      margin-bottom: 15px;
+      transition: border-color 0.3s;
+    }
+    #new-task:focus {
+      outline: none;
+      border-color: #007bff;
+    }
+    #add-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    #add-btn:hover {
+      background-color: #0056b3;
+    }
+    ul#task-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+    ul#task-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 8px;
+      border-bottom: 1px solid #eee;
+    }
+    ul#task-list li.completed .task-text {
+      text-decoration: line-through;
+      color: #777;
+    }
+    .task-text {
+      flex-grow: 1;
+      cursor: pointer;
+    }
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: #dc3545;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0 8px;
+      transition: color 0.3s;
+    }
+    .delete-btn:hover {
+      color: #a71d2a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="todo-container">
+    <h2>My To-Do List</h2>
+    <input type="text" id="new-task" placeholder="Add a new task..." />
+    <button id="add-btn">Add Task</button>
+    <ul id="task-list"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById('new-task');
+    const addBtn = document.getElementById('add-btn');
+    const taskList = document.getElementById('task-list');
+
+    // Add new task
+    addBtn.addEventListener('click', () => {
+      const taskText = taskInput.value.trim();
+      if (taskText === '') {
+        alert('Please enter a task!');
+        return;
+      }
+      addTask(taskText);
+      taskInput.value = '';
+      taskInput.focus();
+    });
+
+    // Add task on Enter key press
+    taskInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        addBtn.click();
+      }
+    });
+
+    // Function to add a task item
+    function addTask(text) {
+      const li = document.createElement('li');
+
+      // Task text span (click to toggle completed)
+      const taskSpan = document.createElement('span');
+      taskSpan.className = 'task-text';
+      taskSpan.textContent = text;
+      taskSpan.addEventListener('click', () => {
+        li.classList.toggle('completed');
+      });
+
+      // Delete button
+      const deleteBtn = document.createElement('button');
+      deleteBtn.className = 'delete-btn';
+      deleteBtn.innerHTML = '&times;';
+      deleteBtn.title = 'Delete task';
+      deleteBtn.addEventListener('click', () => {
+        taskList.removeChild(li);
+      });
+
+      li.appendChild(taskSpan);
+      li.appendChild(deleteBtn);
+      taskList.appendChild(li);
+    }
+  </script>
+
+</body>
+</html>
